@@ -5,6 +5,14 @@ import 'package:server_core/server_core.dart';
 import '../../preference/user_preferences.dart';
 import '../models/aggregated_library.dart';
 
+/// MaxStream is the video service: Jellyfin music libraries (CollectionType
+/// `music`, which live in MaxMusic) are hidden here; movies, TV shows, home
+/// videos and everything else stay. Every view list in the app flows through
+/// this file (nav chrome, library tiles, latest-media rows, multi-server
+/// aggregation), so filtering here hides music everywhere downstream.
+bool _isNotMusicView(Object? collectionType) =>
+    collectionType?.toString().trim().toLowerCase() != 'music';
+
 /// The user's own views. Anything hidden from My Media is left out unless
 /// [includeHidden] is set, which callers that apply their own exclude
 /// filtering pass so the list isn't filtered twice.
@@ -18,7 +26,10 @@ Future<List<AggregatedLibrary>> loadUserViews(
 List<AggregatedLibrary> _parseUserViews(Map<String, dynamic> response) {
   final items = response['Items'] as List? ?? [];
 
-  return items.whereType<Map>().map((item) {
+  return items
+      .whereType<Map>()
+      .where((item) => _isNotMusicView(item['CollectionType']))
+      .map((item) {
     final data = item.cast<String, dynamic>();
     return AggregatedLibrary(
       id: data['Id']?.toString() ?? '',
@@ -34,7 +45,7 @@ List<AggregatedLibrary> _parseUserViews(Map<String, dynamic> response) {
           ?.map((e) => e.toString())
           .toList(),
     );
-  }).toList();
+      }).toList();
 }
 
 /// The My Media exclude list, or null when it can't be read.
@@ -58,16 +69,32 @@ Future<Map<String, dynamic>> loadVisibleUserViews(
     _excludesFrom(client.usersApi.getUserConfiguration()),
   ).wait;
 
-  if (excludes == null) return client.userViewsApi.getUserViews();
+  if (excludes == null) {
+    return _withoutMusicViews(await client.userViewsApi.getUserViews());
+  }
   return _filterExcludedViews(response, excludes);
+}
+
+/// The raw views response with music libraries removed, for callers
+/// that build rows straight from the server shape.
+Map<String, dynamic> _withoutMusicViews(Map<String, dynamic> response) {
+  final items = (response['Items'] as List? ?? [])
+      .where(
+        (item) => item is Map && _isNotMusicView(item['CollectionType']),
+      )
+      .toList();
+  return {...response, 'Items': items};
 }
 
 Map<String, dynamic> _filterExcludedViews(
   Map<String, dynamic> response,
   Set<String> excludes,
 ) {
-  if (excludes.isEmpty) return response;
+  if (excludes.isEmpty) return _withoutMusicViews(response);
   final items = (response['Items'] as List? ?? [])
+      .where(
+        (item) => item is Map && _isNotMusicView(item['CollectionType']),
+      )
       .where(
         (item) => !excludes.contains(
           (item as Map<String, dynamic>)['Id']?.toString() ?? '',
@@ -125,7 +152,9 @@ class UserViewsRepository extends ChangeNotifier {
       _hiddenResponse(),
       _excludesFrom(cachedUserConfiguration()),
     ).wait;
-    if (excludes == null) return _client.userViewsApi.getUserViews();
+    if (excludes == null) {
+      return _withoutMusicViews(await _client.userViewsApi.getUserViews());
+    }
     return _filterExcludedViews(response, excludes);
   }
 
