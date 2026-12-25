@@ -1,0 +1,64 @@
+name: Deploy MaxStream to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+
+      - name: Build MaxStream web
+        run: |
+          flutter pub get
+          flutter build web --wasm --release --no-web-resources-cdn --base-href "/${{ github.event.repository.name }}/"
+          bash scripts/fetch-web-fonts.sh build/web || true
+
+      - name: Write runtime config (no private server details)
+        run: |
+          cat > build/web/config.json <<'EOF'
+          {
+            "schemaVersion": 1,
+            "defaultServerUrl": null,
+            "discoveryProxyUrl": null,
+            "enableWebRtcScan": true,
+            "brandingName": "MaxStream",
+            "pluginMode": false,
+            "forcedServerUrl": null
+          }
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
