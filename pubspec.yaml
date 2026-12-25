@@ -1,5 +1,5 @@
 name: moonfin
-description: "Moonfin - Jellyfin & Emby media client for mobile, tablet, and desktop"
+description: "MaxStream by Max Labs - a Netflix-style Jellyfin web client forked from Moonfin"
 publish_to: 'none'
 version: 3.2.0+30000170
 

@@ -1,3 +1,20 @@
+# MaxStream by Max Labs 🎬
+
+**MaxStream** is Max Labs' Netflix-style streaming web client for your own
+[Jellyfin](https://jellyfin.org) server. Open the website, add your Jellyfin
+server address, sign in, and your movies and shows are there — hero banner,
+Continue Watching and Family Movie Night rows included.
+
+- 🌐 Website: https://jaimitchell2017-creator.github.io/maxstream/
+- 🔐 No server address, password or API key is stored in this repo. You enter
+  your own Jellyfin server when you sign in.
+- 🍿 Built as a fork of [Moonfin](https://github.com/Moonfin-Client/Moonfin-Core),
+  the premium open-source Jellyfin client. Full credit to the Moonfin and
+  Jellyfin projects.
+- 📜 Licensed under **GPL-3.0**, same as Moonfin. See [LICENSE](LICENSE).
+
+---
+
 <h1 align="center">Moonfin</h1>
 <h3 align="center">Premium Jellyfin, Emby, Plex & Silo client for mobile, tablet, desktop, TV, and web</h3>
 

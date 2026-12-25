@@ -7,38 +7,38 @@ const Map<String, String> builtInThemeJson = {
 {
   "schemaVersion": 2,
   "id": "moonfin",
-  "displayName": "Moonfin",
+  "displayName": "MaxStream",
   "colors": {
-    "background": "#FF101010",
+    "background": "#FF070B1E",
     "onBackground": "#FFFFFFFF",
-    "surface": "#FF1A1A1A",
+    "surface": "#FF0D1430",
     "onSurface": "#FFFFFFFF",
-    "surfaceVariant": "#FF252525",
+    "surfaceVariant": "#FF16204A",
     "scrim": "#CC000000",
-    "accent": "#FF00A4DC",
+    "accent": "#FFFF2E63",
     "onAccent": "#FFFFFFFF",
     "buttonNormal": "#FF2A2A2A",
     "buttonFocused": "#FFFFFFFF",
     "buttonDisabled": "#FF1E1E1E",
-    "buttonActive": "#FF00A4DC",
+    "buttonActive": "#FFFF2E63",
     "onButtonNormal": "#FFFFFFFF",
-    "onButtonFocused": "#FF00A4DC",
+    "onButtonFocused": "#FFFF2E63",
     "onButtonDisabled": "#FF666666",
     "inputBackground": "#FF2A2A2A",
     "inputFocused": "#FF2A2A2A",
     "inputBorder": "#FF404040",
-    "inputBorderFocused": "#FF00A4DC",
+    "inputBorderFocused": "#FFFF2E63",
     "rangeTrack": "#FF404040",
-    "rangeProgress": "#FF00A4DC",
-    "rangeThumb": "#FF00A4DC",
+    "rangeProgress": "#FFFF2E63",
+    "rangeThumb": "#FFFF2E63",
     "seekbarBuffered": "#CC404040",
-    "badgeBackground": "#FF00A4DC",
+    "badgeBackground": "#FFFF2E63",
     "onBadge": "#FFFFFFFF",
-    "badgeUnplayed": "#FF00A4DC",
+    "badgeUnplayed": "#FFFF2E63",
     "badgeWatched": "#FF4CAF50",
     "recordingActive": "#FFF44336",
     "recordingScheduled": "#FFFF9800",
-    "accentSecondary": "#FF00F0FF"
+    "accentSecondary": "#FFFF7BAC"
   },
   "borders": {
     "cardBorder": {
@@ -46,16 +46,16 @@ const Map<String, String> builtInThemeJson = {
       "width": 1.0
     },
     "chipBorder": {
-      "color": "#558EC8F0",
+      "color": "#55FF2E63",
       "width": 1.0
     },
     "focusBorder": {
-      "color": "#FF00A4DC",
+      "color": "#FFFF2E63",
       "width": 2.0
     },
     "cardRadius": 8.0,
     "chipRadius": 999.0,
-    "chipBackground": "#1F8EC8F0",
+    "chipBackground": "#1FFF2E63",
     "focusGlow": []
   },
   "semantic": {

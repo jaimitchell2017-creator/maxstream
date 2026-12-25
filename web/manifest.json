@@ -1,12 +1,12 @@
 {
-    "name": "Moonfin",
-    "short_name": "Moonfin",
+    "name": "MaxStream",
+    "short_name": "MaxStream",
     "start_url": ".",
     "display": "standalone",
     "display_override": ["standalone", "window-controls-overlay"],
-    "background_color": "#101010",
-    "theme_color": "#00A4DC",
-    "description": "Moonfin web client for self-hosted media servers",
+    "background_color": "#070B1E",
+    "theme_color": "#FF2E63",
+    "description": "MaxStream by Max Labs — stream your own Jellyfin library anywhere",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "categories": ["entertainment", "video", "music"],
@@ -39,13 +39,13 @@
             "src": "screenshots/moonfin-home.png",
             "sizes": "512x512",
             "type": "image/png",
-            "label": "Moonfin home"
+            "label": "MaxStream home"
         },
         {
             "src": "screenshots/moonfin-library.png",
             "sizes": "512x512",
             "type": "image/png",
-            "label": "Moonfin library"
+            "label": "MaxStream library"
         }
     ]
 }
