@@ -9,8 +9,10 @@ plugins {
     // (see productFlavors) would fail with "No matching client found". Skipping
     // it there is safe because the initializeApp call is try/caught, so a test
     // build just runs without push.
-    id("com.google.gms.google-services")
-        .apply(System.getenv("MOONFIN_TEST_ID_SUFFIX").isNullOrEmpty())
+    // Max Labs: disabled - google-services.json has no client for
+    // com.maxlabs.maxstream, so applying it fails the build. Push notifications are off;
+    // the Firebase initializeApp call is try/caught and runs without push.
+    id("com.google.gms.google-services").apply(false)
     // END: FlutterFire Configuration
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -49,8 +51,8 @@ android {
 
     flavorDimensions += "device"
     productFlavors {
-        val baseAppId = "org.moonfin.androidtv"
-        val baseAppName = "Moonfin"
+        val baseAppId = "com.maxlabs.maxstream"
+        val baseAppName = "MaxStream"
         // Optional application-id suffix for on-device testing, set through the
         // environment so an unset build is byte-identical to before:
         //   MOONFIN_TEST_ID_SUFFIX=.hwtest flutter build apk --flavor mobile --debug
